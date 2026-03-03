@@ -2,7 +2,10 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:foodiee/pages/bottomnav.dart';
 import 'package:foodiee/pages/login.dart';
+import 'package:foodiee/service/database.dart';
+import 'package:foodiee/service/shared_pref.dart';
 import 'package:foodiee/widgets/widget_support.dart';
+import 'package:random_string/random_string.dart';
 
 class Signup extends StatefulWidget {
   const Signup({super.key});
@@ -37,6 +40,18 @@ class _SignupState extends State<Signup> {
             ),
           ),
         );
+        String Id = randomAlphaNumeric(10);
+
+        Map<String, dynamic> addUserInfo = {
+          'name': namecontroller.text,
+          'Email': mailcontroller.text,
+          'Id': Id,
+        };
+        await DatabaseMethods().addUserDetails(addUserInfo, Id);
+        await SharedPreferenceHelper().saveUserName(namecontroller.text);
+        await SharedPreferenceHelper().saveUserEmail(mailcontroller.text);
+        await SharedPreferenceHelper().saveUserId(Id);
+
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(builder: (context) => BottomNav()),

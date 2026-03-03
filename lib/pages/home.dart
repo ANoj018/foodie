@@ -1,5 +1,7 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:foodiee/pages/details.dart';
+import 'package:foodiee/service/database.dart';
 import 'package:foodiee/widgets/widget_support.dart';
 
 class Home extends StatefulWidget {
@@ -11,6 +13,80 @@ class Home extends StatefulWidget {
 
 class _HomeState extends State<Home> {
   bool icecream = false, pizza = false, salad = false, burger = false;
+
+  Stream? fooditemStream;
+
+  ontheload() async {
+    fooditemStream = await DatabaseMethods().getFoodItem('Pizza');
+    setState(() {});
+  }
+
+  @override
+  void initState() {
+    ontheload();
+    super.initState();
+  }
+
+  Widget allItems() {
+    return StreamBuilder(
+      stream: fooditemStream,
+      builder: (context, AsyncSnapshot snapshot) {
+        return snapshot.hasData
+            ? ListView.builder(
+                padding: EdgeInsets.zero,
+                itemCount: snapshot.data.docs.length,
+                shrinkWrap: true,
+                itemBuilder: (context, index) {
+                  DocumentSnapshot ds = snapshot.data.docs[index];
+                  return GestureDetector(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => Details()),
+                      );
+                    },
+                    child: Container(
+                      margin: EdgeInsets.all(4),
+                      child: Material(
+                        elevation: 5,
+                        borderRadius: BorderRadius.circular(20),
+                        child: Container(
+                          padding: EdgeInsets.all(15),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Image.network(
+                                'assets/images/salad2.png',
+                                height: 150,
+                                width: 150,
+                                fit: BoxFit.cover,
+                              ),
+                              Text(
+                                'Veggie Taco Hash',
+                                style: AppWidget.semiboldTextFieldStyle(),
+                              ),
+                              SizedBox(height: 5),
+                              Text(
+                                'Fresh and Healthy',
+                                style: AppWidget.lightTextFieldStyle(),
+                              ),
+                              SizedBox(height: 5),
+                              Text(
+                                '\$25',
+                                style: AppWidget.semiboldTextFieldStyle(),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              )
+            : CircularProgressIndicator();
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -124,7 +200,7 @@ class _HomeState extends State<Home> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Image.asset(
-                                'assets/images/salad2.png',
+                                'assets/images/salad3.png',
                                 height: 150,
                                 width: 150,
                                 fit: BoxFit.cover,
@@ -196,7 +272,7 @@ class _HomeState extends State<Home> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Image.asset(
-                                'assets/images/salad2.png',
+                                'assets/images/salad3.png',
                                 height: 150,
                                 width: 150,
                                 fit: BoxFit.cover,
@@ -236,7 +312,7 @@ class _HomeState extends State<Home> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Image.asset(
-                          'assets/images/salad2.png',
+                          'assets/images/salad4.png',
                           height: 120,
                           width: 120,
                           fit: BoxFit.cover,
@@ -273,6 +349,105 @@ class _HomeState extends State<Home> {
                   ),
                 ),
               ),
+              SizedBox(height: 30),
+              Container(
+                margin: EdgeInsets.only(right: 20),
+                child: Material(
+                  elevation: 5,
+                  borderRadius: BorderRadius.circular(20),
+                  child: Container(
+                    padding: EdgeInsets.all(5),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Image.asset(
+                          'assets/images/salad4.png',
+                          height: 120,
+                          width: 120,
+                          fit: BoxFit.cover,
+                        ),
+                        SizedBox(width: 20),
+                        Column(
+                          children: [
+                            Container(
+                              width: MediaQuery.of(context).size.width / 2,
+                              child: Text(
+                                'Mediterranean Chickpea Salad',
+                                style: AppWidget.semiboldTextFieldStyle(),
+                              ),
+                            ),
+                            SizedBox(height: 5),
+                            Container(
+                              width: MediaQuery.of(context).size.width / 2,
+                              child: Text(
+                                'Honey Goot cheese',
+                                style: AppWidget.lightTextFieldStyle(),
+                              ),
+                            ),
+                            Container(
+                              width: MediaQuery.of(context).size.width / 2,
+                              child: Text(
+                                '\$30',
+                                style: AppWidget.semiboldTextFieldStyle(),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(height: 30),
+              Container(
+                margin: EdgeInsets.only(right: 20),
+                child: Material(
+                  elevation: 5,
+                  borderRadius: BorderRadius.circular(20),
+                  child: Container(
+                    padding: EdgeInsets.all(5),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Image.asset(
+                          'assets/images/salad3.png',
+                          height: 120,
+                          width: 120,
+                          fit: BoxFit.cover,
+                        ),
+                        SizedBox(width: 20),
+                        Column(
+                          children: [
+                            Container(
+                              width: MediaQuery.of(context).size.width / 2,
+                              child: Text(
+                                'Mediterranean Chickpea Salad',
+                                style: AppWidget.semiboldTextFieldStyle(),
+                              ),
+                            ),
+                            SizedBox(height: 5),
+                            Container(
+                              width: MediaQuery.of(context).size.width / 2,
+                              child: Text(
+                                'Honey Goot cheese',
+                                style: AppWidget.lightTextFieldStyle(),
+                              ),
+                            ),
+                            Container(
+                              width: MediaQuery.of(context).size.width / 2,
+                              child: Text(
+                                '\$30',
+                                style: AppWidget.semiboldTextFieldStyle(),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(height: 30),
             ],
           ),
         ),

@@ -47,10 +47,43 @@ class _BottomNavState extends State<BottomNav> {
           });
         },
         items: [
-          Icon(Icons.home_outlined, color: Colors.black),
-          Icon(Icons.shopping_bag_outlined, color: Colors.black),
-          Icon(Icons.wallet_outlined, color: Colors.black),
-          Icon(Icons.person_outline, color: Colors.black),
+          Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: const [
+              Icon(Icons.home_outlined, color: Colors.white),
+              Text("Home", style: TextStyle(color: Colors.white, fontSize: 12)),
+            ],
+          ),
+          Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: const [
+              Icon(Icons.shopping_bag_outlined, color: Colors.white),
+              Text(
+                "Order",
+                style: TextStyle(color: Colors.white, fontSize: 12),
+              ),
+            ],
+          ),
+          Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: const [
+              Icon(Icons.wallet_outlined, color: Colors.white),
+              Text(
+                "Wallet",
+                style: TextStyle(color: Colors.white, fontSize: 12),
+              ),
+            ],
+          ),
+          Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: const [
+              Icon(Icons.person_outline, color: Colors.white),
+              Text(
+                "Profile",
+                style: TextStyle(color: Colors.white, fontSize: 12),
+              ),
+            ],
+          ),
         ],
       ),
       body: pages[currentTabindex],
